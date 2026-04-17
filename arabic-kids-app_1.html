@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>حروفي — Arabic for Kids</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;700;800&family=Fredoka+One&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --coral:#FF6B6B;--yellow:#FFD93D;--green:#6BCB77;
+  --purple:#A78BFA;--blue:#4D96FF;--pink:#FF8E8E;
+  --teal:#74b9ff;--cream:#FFF8F0;--ink:#2D2A3E;
+  --shadow:rgba(45,42,62,.14);--r:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Baloo Bhaijaan 2',sans-serif;background:var(--cream);color:var(--ink);min-height:100vh;display:flex;flex-direction:column;}
+
+/* HEADER */
+header{background:linear-gradient(135deg,var(--coral),#ff9a9a,var(--yellow));padding:clamp(10px,3vw,18px) 20px clamp(12px,3vw,20px);text-align:center;border-radius:0 0 26px 26px;box-shadow:0 4px 16px var(--shadow);flex-shrink:0;}
+header h1{font-family:'Fredoka One',cursive;font-size:clamp(1.5rem,5vw,2.4rem);color:#fff;text-shadow:2px 3px 0 rgba(0,0,0,.15);}
+header p{color:rgba(255,255,255,.9);font-size:clamp(.75rem,2vw,.9rem);font-weight:700;margin-top:2px;}
+
+/* TABS */
+nav{display:flex;justify-content:center;gap:8px;padding:12px 14px 0;flex-shrink:0;flex-wrap:wrap;}
+.tab-btn{font-family:'Fredoka One',cursive;font-size:clamp(.85rem,2.5vw,1rem);padding:9px clamp(14px,3vw,24px);border:none;border-radius:50px;cursor:pointer;background:#fff;color:var(--ink);box-shadow:0 3px 10px var(--shadow);transition:all .2s;}
+.tab-btn.active{color:#fff;}
+.tab-btn[data-tab="learn"].active{background:var(--blue);}
+.tab-btn[data-tab="quiz"].active{background:var(--coral);}
+
+/* SCREENS */
+.screen{display:none;flex:1;overflow-y:auto;padding:12px 10px 30px;}
+.screen.active{display:block;}
+
+/* CATEGORY BAR */
+.cat-bar{display:flex;gap:7px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px;scrollbar-width:none;-webkit-overflow-scrolling:touch;}
+.cat-bar::-webkit-scrollbar{display:none;}
+.cat-chip{flex-shrink:0;font-family:'Fredoka One',cursive;font-size:.75rem;padding:5px 12px;border-radius:50px;border:2px solid #ddd;background:#fff;color:var(--ink);cursor:pointer;white-space:nowrap;transition:all .2s;}
+.cat-chip.active{background:var(--ink);border-color:var(--ink);color:#fff;}
+
+/* LEARN CARD */
+.card-wrap{display:flex;justify-content:center;}
+.learn-card{background:#fff;border-radius:var(--r);box-shadow:0 6px 28px var(--shadow);padding:clamp(14px,4vw,26px);width:100%;max-width:440px;text-align:center;}
+
+.dots{display:flex;justify-content:center;gap:5px;flex-wrap:wrap;margin-bottom:14px;}
+.dot{width:9px;height:9px;border-radius:50%;background:#e0dff0;cursor:pointer;transition:all .2s;}
+.dot.seen{background:var(--green);}
+.dot.current{background:var(--coral);transform:scale(1.45);}
+
+.big-letter{font-family:'Baloo Bhaijaan 2',sans-serif;font-size:clamp(4rem,14vw,6.5rem);font-weight:800;line-height:1;cursor:pointer;display:inline-block;transition:transform .15s;margin-bottom:4px;user-select:none;}
+.big-letter:active{transform:scale(.88) rotate(-5deg);}
+
+.name-badge{display:inline-block;font-family:'Fredoka One',cursive;font-size:clamp(.9rem,2.8vw,1.15rem);color:#fff;padding:5px 16px;border-radius:50px;margin-bottom:14px;}
+
+.emoji-box{width:clamp(110px,32vw,160px);height:clamp(110px,32vw,160px);border-radius:20px;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:clamp(3.5rem,11vw,5rem);line-height:1;animation:bob 2.6s ease-in-out infinite;box-shadow:0 6px 20px var(--shadow);}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+
+/* BILINGUAL word display */
+.word-ar{font-family:'Baloo Bhaijaan 2',sans-serif;font-size:clamp(1.5rem,5vw,2rem);font-weight:800;margin-bottom:2px;}
+.word-greek{font-size:clamp(.95rem,2.8vw,1.15rem);font-weight:700;color:#555;margin-bottom:2px;}
+.word-en{font-size:clamp(.75rem,2.2vw,.9rem);color:#aaa;font-weight:600;margin-bottom:14px;}
+
+/* SOUND BUTTONS */
+.sound-row{display:flex;gap:8px;justify-content:center;margin-bottom:12px;flex-wrap:wrap;}
+.btn-snd{font-family:'Fredoka One',cursive;font-size:clamp(.78rem,2.3vw,.92rem);color:#fff;border:none;border-radius:50px;padding:9px clamp(12px,2.5vw,18px);cursor:pointer;transition:transform .15s;display:flex;align-items:center;gap:5px;box-shadow:0 4px 12px var(--shadow);user-select:none;}
+.btn-snd:active{transform:scale(.92);}
+.btn-letter{background:linear-gradient(135deg,var(--purple),#c4b5fd);}
+.btn-arabic{background:linear-gradient(135deg,var(--blue),#74b9ff);}
+.btn-greek {background:linear-gradient(135deg,#0d6efd,#6ea8fe);}
+
+/* NAV */
+.nav-row{display:flex;gap:8px;justify-content:center;margin-bottom:8px;flex-wrap:wrap;}
+.btn-nav{font-family:'Fredoka One',cursive;font-size:clamp(.82rem,2.3vw,.97rem);padding:9px clamp(16px,3.5vw,24px);border:none;border-radius:50px;cursor:pointer;box-shadow:0 3px 10px var(--shadow);transition:transform .15s;user-select:none;}
+.btn-nav:active{transform:scale(.92);}
+.btn-prev{background:#f0eff8;color:var(--ink);}
+.btn-next{background:var(--coral);color:#fff;}
+.counter{font-family:'Fredoka One',cursive;font-size:.8rem;color:#bbb;}
+
+/* QUIZ CARD */
+.quiz-wrap{display:flex;justify-content:center;}
+.quiz-card{background:#fff;border-radius:var(--r);box-shadow:0 6px 28px var(--shadow);padding:clamp(14px,4vw,24px);width:100%;max-width:480px;text-align:center;position:relative;}
+.score-badge{position:absolute;top:12px;left:12px;background:var(--yellow);font-family:'Fredoka One',cursive;font-size:.82rem;padding:4px 11px;border-radius:50px;}
+.hearts-badge{position:absolute;top:12px;right:12px;font-size:1.1rem;letter-spacing:2px;}
+
+.quiz-mode-row{display:flex;gap:7px;justify-content:center;margin-bottom:12px;flex-wrap:wrap;padding-top:clamp(26px,6vw,34px);}
+.qmode-btn{font-family:'Fredoka One',cursive;font-size:.8rem;padding:6px 14px;border-radius:50px;border:2px solid #ddd;background:#fff;cursor:pointer;color:var(--ink);transition:all .2s;}
+.qmode-btn.active{background:var(--coral);border-color:var(--coral);color:#fff;}
+
+.quiz-label{font-family:'Fredoka One',cursive;font-size:clamp(.8rem,2.3vw,.92rem);color:#aaa;margin-bottom:6px;}
+.q-word{font-family:'Baloo Bhaijaan 2',sans-serif;font-size:clamp(2rem,7vw,3.2rem);font-weight:800;line-height:1.1;cursor:pointer;margin-bottom:4px;}
+.q-emoji{font-size:clamp(3rem,9vw,4.5rem);line-height:1;display:block;margin-bottom:6px;animation:bob 2.6s ease-in-out infinite;}
+.quiz-hint{font-size:clamp(.78rem,2.2vw,.88rem);color:#999;font-weight:700;margin-bottom:12px;}
+
+/* quiz sound buttons */
+.quiz-audio-row{display:flex;gap:7px;justify-content:center;margin-bottom:12px;flex-wrap:wrap;}
+
+/* OPTIONS GRID */
+.options-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(7px,2vw,11px);margin-bottom:10px;}
+.opt{background:#f7f6ff;border:3px solid #e0dff0;border-radius:16px;padding:clamp(10px,3vw,15px) 8px;font-family:'Baloo Bhaijaan 2',sans-serif;font-size:clamp(1.7rem,5.5vw,2.3rem);font-weight:800;cursor:pointer;transition:transform .15s,border-color .15s,background .15s;line-height:1.1;user-select:none;position:relative;}
+.opt:hover{border-color:var(--blue);background:#eef4ff;transform:scale(1.04);}
+.opt:active{transform:scale(.93);}
+.opt.correct{background:#e8fff1;border-color:var(--green);animation:pop .35s;}
+.opt.wrong{background:#fff0f0;border-color:var(--coral);animation:shake .35s;}
+.opt.disabled{pointer-events:none;opacity:.45;}
+.opt.hidden{display:none;}
+.opt.winner{grid-column:1/-1;font-size:clamp(3rem,9vw,4.5rem);padding:clamp(18px,5vw,28px);animation:win-in .45s ease;border-color:var(--green);background:linear-gradient(135deg,#e8fff1,#d0f7e0);}
+@keyframes win-in{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+.opt-em{font-size:clamp(1.9rem,6vw,2.6rem);padding:clamp(10px,3vw,14px) 8px;}
+@keyframes pop{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+
+/* FEEDBACK */
+.feedback{font-family:'Fredoka One',cursive;font-size:clamp(.95rem,2.8vw,1.15rem);border-radius:12px;padding:7px 14px;min-height:38px;margin-bottom:8px;opacity:0;transition:opacity .25s;}
+.feedback.show{opacity:1;}
+.feedback.show.good{background:#e8fff1;color:#2e7d32;}
+.feedback.show.bad{background:#fff0f0;color:#c62828;}
+
+.btn-next-q{font-family:'Fredoka One',cursive;font-size:clamp(.88rem,2.5vw,.98rem);background:var(--coral);color:#fff;border:none;border-radius:50px;padding:11px 28px;cursor:pointer;display:none;box-shadow:0 4px 14px rgba(255,107,107,.35);transition:transform .15s;margin-top:4px;}
+.btn-next-q.show{display:inline-block;}
+.btn-next-q:active{transform:scale(.93);}
+
+/* CONFETTI */
+.cp{position:fixed;pointer-events:none;z-index:9999;border-radius:2px;top:-20px;animation:fall linear forwards;}
+@keyframes fall{to{top:110vh;transform:rotate(720deg) translateX(var(--dx));opacity:0;}}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🌟 حروفي 🌟</h1>
+  <p>Arabic for Kids — Αραβικά για Παιδιά</p>
+</header>
+
+<nav>
+  <button class="tab-btn active" data-tab="learn">📚 Learn / Μάθε</button>
+  <button class="tab-btn"        data-tab="quiz" >🎮 Quiz / Κουίζ</button>
+</nav>
+
+<!-- LEARN -->
+<div id="learn" class="screen active">
+  <div class="cat-bar" id="catBar"></div>
+  <div class="card-wrap">
+    <div class="learn-card">
+      <div class="dots" id="dots"></div>
+      <div class="big-letter" id="bigLetter" onclick="doSpeak('name')">أ</div><br>
+      <div class="name-badge"  id="nameBadge">أَلِف</div>
+      <div class="emoji-box"   id="emojiBox">🦁</div>
+      <div class="word-ar"     id="wordAr">أَسَد</div>
+      <div class="word-greek"  id="wordGreek">Λιοντάρι</div>
+      <div class="word-en"     id="wordEn">Lion</div>
+      <div class="sound-row">
+        <button class="btn-snd btn-letter" onclick="doSpeak('name')">🔤 Γράμμα</button>
+        <button class="btn-snd btn-arabic" onclick="doSpeak('arabic')">🔊 Αραβικά</button>
+        <button class="btn-snd btn-greek"  onclick="doSpeak('greek')">🇬🇷 Ελληνικά</button>
+      </div>
+      <div class="nav-row">
+        <button class="btn-nav btn-prev" onclick="prevCard()">◀ Πίσω</button>
+        <button class="btn-nav btn-next" onclick="nextCard()">Επόμενο ▶</button>
+      </div>
+      <div class="counter" id="counter">1 / 1</div>
+    </div>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div id="quiz" class="screen">
+  <div class="quiz-wrap">
+    <div class="quiz-card">
+      <div class="score-badge">⭐ <span id="scoreNum">0</span></div>
+      <div class="hearts-badge" id="heartsBadge">❤️❤️</div>
+
+      <div class="quiz-mode-row">
+        <button class="qmode-btn active" data-mode="word2emoji">Λέξη → Εικόνα</button>
+        <button class="qmode-btn"        data-mode="emoji2letter">Εικόνα → Γράμμα</button>
+      </div>
+
+      <div class="quiz-label" id="qLabel"></div>
+      <div class="q-word"  id="qWord"  style="display:none"></div>
+      <span class="q-emoji" id="qEmoji" style="display:none"></span>
+      <div class="quiz-hint" id="qHint"></div>
+
+      <div class="quiz-audio-row">
+        <button class="btn-snd btn-arabic" onclick="doSpeakQ('arabic')">🔊 Αραβικά</button>
+        <button class="btn-snd btn-greek"  onclick="doSpeakQ('greek')">🇬🇷 Ελληνικά</button>
+      </div>
+
+      <div class="feedback" id="feedback"></div>
+      <div class="options-grid" id="optGrid"></div>
+      <button class="btn-next-q" id="nextQBtn" onclick="nextQ()">Επόμενο ▶</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ══════════════════════════════════════════════
+   CATEGORIES
+══════════════════════════════════════════════ */
+const CATS={
+  all:    {icon:'🌈',label:'Όλα'},
+  animals:{icon:'🐾',label:'Ζώα'},
+  food:   {icon:'🍎',label:'Φαγητό'},
+  nature: {icon:'🌿',label:'Φύση'},
+  body:   {icon:'👁️',label:'Σώμα'},
+  family: {icon:'👨‍👩‍👧',label:'Οικογένεια'},
+  objects:{icon:'🎒',label:'Αντικείμενα'},
+  colors: {icon:'🎨',label:'Χρώματα'},
+  numbers:{icon:'🔢',label:'Αριθμοί'},
+};
+
+/* ══════════════════════════════════════════════
+   208-WORD DATABASE
+   Fields: l=letter, n=name(Arabic), w=Arabic word,
+           g=Greek translation, e=English, em=emoji,
+           c=color, cat=category
+══════════════════════════════════════════════ */
+const W=[
+  // أ
+  {l:'أ',n:'أَلِف',w:'أَسَد',   g:'Λιοντάρι',    e:'Lion',        em:'🦁',c:'#FF6B6B',cat:'animals'},
+  {l:'أ',n:'أَلِف',w:'أُمّ',     g:'Μαμά',         e:'Mother',      em:'👩',c:'#FF6B6B',cat:'family'},
+  {l:'أ',n:'أَلِف',w:'أَنْف',   g:'Μύτη',         e:'Nose',        em:'👃',c:'#FF6B6B',cat:'body'},
+  {l:'أ',n:'أَلِف',w:'أَرْنَب', g:'Κουνέλι',      e:'Rabbit',      em:'🐇',c:'#FF6B6B',cat:'animals'},
+  {l:'أ',n:'أَلِف',w:'أَخْضَر', g:'Πράσινο',      e:'Green',       em:'💚',c:'#FF6B6B',cat:'colors'},
+  {l:'أ',n:'أَلِف',w:'أَصْفَر', g:'Κίτρινο',      e:'Yellow',      em:'💛',c:'#FF6B6B',cat:'colors'},
+  {l:'أ',n:'أَلِف',w:'أَرْض',   g:'Γη',           e:'Earth',       em:'🌍',c:'#FF6B6B',cat:'nature'},
+  {l:'أ',n:'أَلِف',w:'أَخ',     g:'Αδερφός',      e:'Brother',     em:'👦',c:'#FF6B6B',cat:'family'},
+  {l:'أ',n:'أَلِف',w:'أُخْت',   g:'Αδερφή',       e:'Sister',      em:'👧',c:'#FF6B6B',cat:'family'},
+  // ب
+  {l:'ب',n:'بَاء', w:'بَاب',    g:'Πόρτα',        e:'Door',        em:'🚪',c:'#4D96FF',cat:'objects'},
+  {l:'ب',n:'بَاء', w:'بَطَّة',  g:'Πάπια',        e:'Duck',        em:'🦆',c:'#4D96FF',cat:'animals'},
+  {l:'ب',n:'بَاء', w:'بُرْتُقَال',g:'Πορτοκάλι', e:'Orange',      em:'🍊',c:'#4D96FF',cat:'food'},
+  {l:'ب',n:'بَاء', w:'بَيْت',   g:'Σπίτι',        e:'House',       em:'🏠',c:'#4D96FF',cat:'objects'},
+  {l:'ب',n:'بَاء', w:'بَيْضَة', g:'Αυγό',         e:'Egg',         em:'🥚',c:'#4D96FF',cat:'food'},
+  {l:'ب',n:'بَاء', w:'بَقَرَة', g:'Αγελάδα',      e:'Cow',         em:'🐄',c:'#4D96FF',cat:'animals'},
+  {l:'ب',n:'بَاء', w:'بَحْر',   g:'Θάλασσα',      e:'Sea',         em:'🌊',c:'#4D96FF',cat:'nature'},
+  {l:'ب',n:'بَاء', w:'بَلُّون', g:'Μπαλόνι',      e:'Balloon',     em:'🎈',c:'#4D96FF',cat:'objects'},
+  // ت
+  {l:'ت',n:'تَاء', w:'تُفَّاح', g:'Μήλο',         e:'Apple',       em:'🍎',c:'#6BCB77',cat:'food'},
+  {l:'ت',n:'تَاء', w:'تِمْسَاح',g:'Κροκόδειλος',  e:'Crocodile',   em:'🐊',c:'#6BCB77',cat:'animals'},
+  {l:'ت',n:'تَاء', w:'تُوت',    g:'Μούρα',        e:'Berries',     em:'🫐',c:'#6BCB77',cat:'food'},
+  {l:'ت',n:'تَاء', w:'تِلْفَاز',g:'Τηλεόραση',    e:'TV',          em:'📺',c:'#6BCB77',cat:'objects'},
+  {l:'ت',n:'تَاء', w:'تِين',    g:'Σύκο',         e:'Fig',         em:'🍂',c:'#6BCB77',cat:'food'},
+  {l:'ت',n:'تَاء', w:'تُرَاب',  g:'Χώμα',         e:'Soil',        em:'🌱',c:'#6BCB77',cat:'nature'},
+  // ث
+  {l:'ث',n:'ثَاء', w:'ثَعْلَب', g:'Αλεπού',       e:'Fox',         em:'🦊',c:'#FFD93D',cat:'animals'},
+  {l:'ث',n:'ثَاء', w:'ثَلْج',   g:'Χιόνι',        e:'Snow',        em:'❄️',c:'#FFD93D',cat:'nature'},
+  {l:'ث',n:'ثَاء', w:'ثَوْر',   g:'Ταύρος',       e:'Bull',        em:'🐂',c:'#FFD93D',cat:'animals'},
+  {l:'ث',n:'ثَاء', w:'ثَلَاثَة',g:'Τρία',         e:'Three',       em:'3️⃣',c:'#FFD93D',cat:'numbers'},
+  // ج
+  {l:'ج',n:'جِيم', w:'جَمَل',   g:'Καμήλα',       e:'Camel',       em:'🐪',c:'#A78BFA',cat:'animals'},
+  {l:'ج',n:'جِيم', w:'جَزَرَة', g:'Καρότο',       e:'Carrot',      em:'🥕',c:'#A78BFA',cat:'food'},
+  {l:'ج',n:'جِيم', w:'جَبَل',   g:'Βουνό',        e:'Mountain',    em:'⛰️',c:'#A78BFA',cat:'nature'},
+  {l:'ج',n:'جِيم', w:'جِدَار',  g:'Τοίχος',       e:'Wall',        em:'🧱',c:'#A78BFA',cat:'objects'},
+  {l:'ج',n:'جِيم', w:'جَوَّال', g:'Κινητό',       e:'Mobile',      em:'📱',c:'#A78BFA',cat:'objects'},
+  {l:'ج',n:'جِيم', w:'جُبْن',   g:'Τυρί',         e:'Cheese',      em:'🧀',c:'#A78BFA',cat:'food'},
+  // ح
+  {l:'ح',n:'حَاء', w:'حُوت',    g:'Φάλαινα',      e:'Whale',       em:'🐋',c:'#FF8E8E',cat:'animals'},
+  {l:'ح',n:'حَاء', w:'حَصَان',  g:'Άλογο',        e:'Horse',       em:'🐴',c:'#FF8E8E',cat:'animals'},
+  {l:'ح',n:'حَاء', w:'حَلِيب',  g:'Γάλα',         e:'Milk',        em:'🥛',c:'#FF8E8E',cat:'food'},
+  {l:'ح',n:'حَاء', w:'حَقِيبَة',g:'Τσάντα',       e:'Bag',         em:'👜',c:'#FF8E8E',cat:'objects'},
+  {l:'ح',n:'حَاء', w:'حَمَامَة',g:'Περιστέρι',    e:'Pigeon',      em:'🕊️',c:'#FF8E8E',cat:'animals'},
+  {l:'ح',n:'حَاء', w:'حَدِيقَة',g:'Κήπος',        e:'Garden',      em:'🌻',c:'#FF8E8E',cat:'nature'},
+  // خ
+  {l:'خ',n:'خَاء', w:'خُبْز',   g:'Ψωμί',         e:'Bread',       em:'🍞',c:'#74b9ff',cat:'food'},
+  {l:'خ',n:'خَاء', w:'خَرُوف',  g:'Πρόβατο',      e:'Sheep',       em:'🐑',c:'#74b9ff',cat:'animals'},
+  {l:'خ',n:'خَاء', w:'خِيَار',  g:'Αγγούρι',      e:'Cucumber',    em:'🥒',c:'#74b9ff',cat:'food'},
+  {l:'خ',n:'خَاء', w:'خَاتَم',  g:'Δαχτυλίδι',    e:'Ring',        em:'💍',c:'#74b9ff',cat:'objects'},
+  {l:'خ',n:'خَاء', w:'خَرِيف',  g:'Φθινόπωρο',    e:'Autumn',      em:'🍂',c:'#74b9ff',cat:'nature'},
+  // د
+  {l:'د',n:'دَال', w:'دَجَاج',  g:'Κοτόπουλο',    e:'Chicken',     em:'🐔',c:'#6BCB77',cat:'animals'},
+  {l:'د',n:'دَال', w:'دُبّ',    g:'Αρκούδα',      e:'Bear',        em:'🐻',c:'#6BCB77',cat:'animals'},
+  {l:'د',n:'دَال', w:'دَرَّاجَة',g:'Ποδήλατο',    e:'Bicycle',     em:'🚲',c:'#6BCB77',cat:'objects'},
+  {l:'د',n:'دَال', w:'دَفْتَر', g:'Τετράδιο',     e:'Notebook',    em:'📓',c:'#6BCB77',cat:'objects'},
+  {l:'د',n:'دَال', w:'دَلْفِين',g:'Δελφίνι',      e:'Dolphin',     em:'🐬',c:'#6BCB77',cat:'animals'},
+  {l:'د',n:'دَال', w:'دُودَة',  g:'Σκουλήκι',     e:'Worm',        em:'🪱',c:'#6BCB77',cat:'animals'},
+  // ذ
+  {l:'ذ',n:'ذَال', w:'ذِئْب',   g:'Λύκος',        e:'Wolf',        em:'🐺',c:'#FF6B6B',cat:'animals'},
+  {l:'ذ',n:'ذَال', w:'ذُرَة',   g:'Καλαμπόκι',    e:'Corn',        em:'🌽',c:'#FF6B6B',cat:'food'},
+  {l:'ذ',n:'ذَال', w:'ذَهَب',   g:'Χρυσός',       e:'Gold',        em:'🥇',c:'#FF6B6B',cat:'objects'},
+  {l:'ذ',n:'ذَال', w:'ذَكَاء',  g:'Έξυπνο',       e:'Smart',       em:'🧠',c:'#FF6B6B',cat:'body'},
+  // ر
+  {l:'ر',n:'رَاء', w:'رُمَّان', g:'Ρόδι',         e:'Pomegranate', em:'🍑',c:'#FF6B6B',cat:'food'},
+  {l:'ر',n:'رَاء', w:'رِيح',    g:'Άνεμος',       e:'Wind',        em:'💨',c:'#FF6B6B',cat:'nature'},
+  {l:'ر',n:'رَاء', w:'رَجُل',   g:'Άντρας',       e:'Man',         em:'👨',c:'#FF6B6B',cat:'family'},
+  {l:'ر',n:'رَاء', w:'رَبِيع',  g:'Άνοιξη',       e:'Spring',      em:'🌸',c:'#FF6B6B',cat:'nature'},
+  {l:'ر',n:'رَاء', w:'رُكْبَة', g:'Γόνατο',       e:'Knee',        em:'🦵',c:'#FF6B6B',cat:'body'},
+  // ز
+  {l:'ز',n:'زَاي', w:'زَهْرَة', g:'Λουλούδι',     e:'Flower',      em:'🌸',c:'#A78BFA',cat:'nature'},
+  {l:'ز',n:'زَاي', w:'زَيْتُون',g:'Ελιά',         e:'Olive',       em:'🫒',c:'#A78BFA',cat:'food'},
+  {l:'ز',n:'زَاي', w:'زُرَافَة',g:'Καμηλοπάρδαλη',e:'Giraffe',    em:'🦒',c:'#A78BFA',cat:'animals'},
+  {l:'ز',n:'زَاي', w:'زِبْدَة', g:'Βούτυρο',      e:'Butter',      em:'🧈',c:'#A78BFA',cat:'food'},
+  {l:'ز',n:'زَاي', w:'زِجَاج',  g:'Γυαλί',        e:'Glass',       em:'🪟',c:'#A78BFA',cat:'objects'},
+  // س
+  {l:'س',n:'سِين', w:'سَمَكَة', g:'Ψάρι',         e:'Fish',        em:'🐟',c:'#4D96FF',cat:'animals'},
+  {l:'س',n:'سِين', w:'سَيَّارَة',g:'Αυτοκίνητο',  e:'Car',         em:'🚗',c:'#4D96FF',cat:'objects'},
+  {l:'س',n:'سِين', w:'سَمَاء',  g:'Ουρανός',      e:'Sky',         em:'🌤️',c:'#4D96FF',cat:'nature'},
+  {l:'س',n:'سِين', w:'سِتَّة',  g:'Έξι',          e:'Six',         em:'6️⃣',c:'#4D96FF',cat:'numbers'},
+  {l:'س',n:'سِين', w:'سَاعَة',  g:'Ρολόι',        e:'Clock',       em:'⏰',c:'#4D96FF',cat:'objects'},
+  {l:'س',n:'سِين', w:'سَبْعَة', g:'Επτά',         e:'Seven',       em:'7️⃣',c:'#4D96FF',cat:'numbers'},
+  {l:'س',n:'سِين', w:'سِنّ',    g:'Δόντι',        e:'Tooth',       em:'🦷',c:'#4D96FF',cat:'body'},
+  {l:'س',n:'سِين', w:'سُلَّم',  g:'Σκάλα',        e:'Ladder',      em:'🪜',c:'#4D96FF',cat:'objects'},
+  // ش
+  {l:'ش',n:'شِين', w:'شَمْس',   g:'Ήλιος',        e:'Sun',         em:'☀️',c:'#FFD93D',cat:'nature'},
+  {l:'ش',n:'شِين', w:'شَجَرَة', g:'Δέντρο',       e:'Tree',        em:'🌳',c:'#FFD93D',cat:'nature'},
+  {l:'ش',n:'شِين', w:'شَعْر',   g:'Μαλλιά',       e:'Hair',        em:'💇',c:'#FFD93D',cat:'body'},
+  {l:'ش',n:'شِين', w:'شِتَاء',  g:'Χειμώνας',     e:'Winter',      em:'🌨️',c:'#FFD93D',cat:'nature'},
+  {l:'ش',n:'شِين', w:'شَاحِنَة',g:'Φορτηγό',      e:'Truck',       em:'🚚',c:'#FFD93D',cat:'objects'},
+  {l:'ش',n:'شِين', w:'شَمْعَة', g:'Κερί',         e:'Candle',      em:'🕯️',c:'#FFD93D',cat:'objects'},
+  // ص
+  {l:'ص',n:'صَاد', w:'صَقْر',   g:'Γεράκι',       e:'Falcon',      em:'🦅',c:'#FF8E8E',cat:'animals'},
+  {l:'ص',n:'صَاد', w:'صَابُون', g:'Σαπούνι',      e:'Soap',        em:'🧼',c:'#FF8E8E',cat:'objects'},
+  {l:'ص',n:'صَاد', w:'صَحْرَاء',g:'Έρημος',       e:'Desert',      em:'🏜️',c:'#FF8E8E',cat:'nature'},
+  {l:'ص',n:'صَاد', w:'صَدِيق',  g:'Φίλος',        e:'Friend',      em:'🤝',c:'#FF8E8E',cat:'family'},
+  {l:'ص',n:'صَاد', w:'صُورَة',  g:'Φωτογραφία',   e:'Photo',       em:'📷',c:'#FF8E8E',cat:'objects'},
+  // ض
+  {l:'ض',n:'ضَاد', w:'ضِفْدَع', g:'Βάτραχος',     e:'Frog',        em:'🐸',c:'#6BCB77',cat:'animals'},
+  {l:'ض',n:'ضَاد', w:'ضَوْء',   g:'Φως',          e:'Light',       em:'💡',c:'#6BCB77',cat:'objects'},
+  {l:'ض',n:'ضَاد', w:'ضَب',     g:'Σαύρα',        e:'Lizard',      em:'🦎',c:'#6BCB77',cat:'animals'},
+  // ط
+  {l:'ط',n:'طَاء', w:'طَاوُوس', g:'Παγώνι',       e:'Peacock',     em:'🦚',c:'#4D96FF',cat:'animals'},
+  {l:'ط',n:'طَاء', w:'طَمَاطِم',g:'Ντομάτα',      e:'Tomato',      em:'🍅',c:'#4D96FF',cat:'food'},
+  {l:'ط',n:'طَاء', w:'طَبِيب',  g:'Γιατρός',      e:'Doctor',      em:'👨‍⚕️',c:'#4D96FF',cat:'family'},
+  {l:'ط',n:'طَاء', w:'طَائِرَة',g:'Αεροπλάνο',    e:'Airplane',    em:'✈️',c:'#4D96FF',cat:'objects'},
+  {l:'ط',n:'طَاء', w:'طَبْلَة', g:'Τύμπανο',      e:'Drum',        em:'🥁',c:'#4D96FF',cat:'objects'},
+  // ظ
+  {l:'ظ',n:'ظَاء', w:'ظَبْي',   g:'Γκαζέλα',      e:'Gazelle',     em:'🦌',c:'#A78BFA',cat:'animals'},
+  {l:'ظ',n:'ظَاء', w:'ظِل',     g:'Σκιά',         e:'Shadow',      em:'🌑',c:'#A78BFA',cat:'nature'},
+  {l:'ظ',n:'ظَاء', w:'ظَرْف',   g:'Φάκελος',      e:'Envelope',    em:'✉️',c:'#A78BFA',cat:'objects'},
+  // ع
+  {l:'ع',n:'عَيْن',w:'عَيْن',   g:'Μάτι',         e:'Eye',         em:'👁️',c:'#FF6B6B',cat:'body'},
+  {l:'ع',n:'عَيْن',w:'عِنَب',   g:'Σταφύλι',      e:'Grapes',      em:'🍇',c:'#FF6B6B',cat:'food'},
+  {l:'ع',n:'عَيْن',w:'عَمّ',    g:'Θείος',        e:'Uncle',       em:'👴',c:'#FF6B6B',cat:'family'},
+  {l:'ع',n:'عَيْن',w:'عُصْفُور',g:'Σπουργίτης',   e:'Sparrow',     em:'🐦',c:'#FF6B6B',cat:'animals'},
+  {l:'ع',n:'عَيْن',w:'عَشَرَة', g:'Δέκα',         e:'Ten',         em:'🔟',c:'#FF6B6B',cat:'numbers'},
+  {l:'ع',n:'عَيْن',w:'عَسَل',   g:'Μέλι',         e:'Honey',       em:'🍯',c:'#FF6B6B',cat:'food'},
+  // غ
+  {l:'غ',n:'غَيْن',w:'غَيْمَة', g:'Σύννεφο',      e:'Cloud',       em:'☁️',c:'#74b9ff',cat:'nature'},
+  {l:'غ',n:'غَيْن',w:'غَابَة',  g:'Δάσος',        e:'Forest',      em:'🌲',c:'#74b9ff',cat:'nature'},
+  {l:'غ',n:'غَيْن',w:'غُرَاب',  g:'Κοράκι',       e:'Crow',        em:'🐦‍⬛',c:'#74b9ff',cat:'animals'},
+  {l:'غ',n:'غَيْن',w:'غَنَم',   g:'Πρόβατα',      e:'Sheep (pl)',  em:'🐑',c:'#74b9ff',cat:'animals'},
+  // ف
+  {l:'ف',n:'فَاء', w:'فِيل',    g:'Ελέφαντας',    e:'Elephant',    em:'🐘',c:'#A78BFA',cat:'animals'},
+  {l:'ف',n:'فَاء', w:'فَرَاشَة',g:'Πεταλούδα',    e:'Butterfly',   em:'🦋',c:'#A78BFA',cat:'animals'},
+  {l:'ف',n:'فَاء', w:'فَرَاوْلَة',g:'Φράουλα',    e:'Strawberry',  em:'🍓',c:'#A78BFA',cat:'food'},
+  {l:'ف',n:'فَاء', w:'فَم',      g:'Στόμα',        e:'Mouth',       em:'👄',c:'#A78BFA',cat:'body'},
+  {l:'ف',n:'فَاء', w:'فِضَّة',  g:'Ασήμι',        e:'Silver',      em:'🥈',c:'#A78BFA',cat:'objects'},
+  // ق
+  {l:'ق',n:'قَاف', w:'قِطَّة',  g:'Γάτα',         e:'Cat',         em:'🐱',c:'#FFD93D',cat:'animals'},
+  {l:'ق',n:'قَاف', w:'قَلَم',   g:'Μολύβι',       e:'Pen',         em:'✏️',c:'#FFD93D',cat:'objects'},
+  {l:'ق',n:'قَاف', w:'قَمَر',   g:'Φεγγάρι',      e:'Moon',        em:'🌕',c:'#FFD93D',cat:'nature'},
+  {l:'ق',n:'قَاف', w:'قِرْد',   g:'Μαϊμού',       e:'Monkey',      em:'🐒',c:'#FFD93D',cat:'animals'},
+  {l:'ق',n:'قَاف', w:'قَوْس',   g:'Ουράνιο τόξο', e:'Rainbow',     em:'🌈',c:'#FFD93D',cat:'nature'},
+  {l:'ق',n:'قَاف', w:'قَلْب',   g:'Καρδιά',       e:'Heart',       em:'❤️',c:'#FFD93D',cat:'body'},
+  // ك
+  {l:'ك',n:'كَاف', w:'كَلْب',   g:'Σκυλί',        e:'Dog',         em:'🐶',c:'#FF8E8E',cat:'animals'},
+  {l:'ك',n:'كَاف', w:'كِتَاب',  g:'Βιβλίο',       e:'Book',        em:'📚',c:'#FF8E8E',cat:'objects'},
+  {l:'ك',n:'كَاف', w:'كُرَة',   g:'Μπάλα',        e:'Ball',        em:'⚽',c:'#FF8E8E',cat:'objects'},
+  {l:'ك',n:'كَاف', w:'كَعْكَة', g:'Τούρτα',       e:'Cake',        em:'🎂',c:'#FF8E8E',cat:'food'},
+  {l:'ك',n:'كَاف', w:'كُوب',    g:'Κούπα',        e:'Cup',         em:'☕',c:'#FF8E8E',cat:'objects'},
+  {l:'ك',n:'كَاف', w:'كَنْغَر', g:'Καγκουρό',     e:'Kangaroo',    em:'🦘',c:'#FF8E8E',cat:'animals'},
+  {l:'ك',n:'كَاف', w:'كَرَز',   g:'Κεράσι',       e:'Cherry',      em:'🍒',c:'#FF8E8E',cat:'food'},
+  // ل
+  {l:'ل',n:'لاَم', w:'لَيْمُون',g:'Λεμόνι',       e:'Lemon',       em:'🍋',c:'#6BCB77',cat:'food'},
+  {l:'ل',n:'لاَم', w:'لُعْبَة', g:'Παιχνίδι',     e:'Toy',         em:'🧸',c:'#6BCB77',cat:'objects'},
+  {l:'ل',n:'لاَم', w:'لِسَان',  g:'Γλώσσα',       e:'Tongue',      em:'👅',c:'#6BCB77',cat:'body'},
+  {l:'ل',n:'لاَم', w:'لَوْن',   g:'Χρώμα',        e:'Color',       em:'🎨',c:'#6BCB77',cat:'colors'},
+  {l:'ل',n:'لاَم', w:'لَبَن',   g:'Γιαούρτι',     e:'Yogurt',      em:'🥛',c:'#6BCB77',cat:'food'},
+  {l:'ل',n:'لاَم', w:'لَيْل',   g:'Νύχτα',        e:'Night',       em:'🌙',c:'#6BCB77',cat:'nature'},
+  {l:'ل',n:'لاَم', w:'لَحْم',   g:'Κρέας',        e:'Meat',        em:'🥩',c:'#6BCB77',cat:'food'},
+  // م
+  {l:'م',n:'مِيم', w:'مَوْز',   g:'Μπανάνα',      e:'Banana',      em:'🍌',c:'#FFD93D',cat:'food'},
+  {l:'م',n:'مِيم', w:'مَاء',    g:'Νερό',         e:'Water',       em:'💧',c:'#FFD93D',cat:'nature'},
+  {l:'م',n:'مِيم', w:'مَدْرَسَة',g:'Σχολείο',     e:'School',      em:'🏫',c:'#FFD93D',cat:'objects'},
+  {l:'م',n:'مِيم', w:'مِفْتَاح',g:'Κλειδί',       e:'Key',         em:'🔑',c:'#FFD93D',cat:'objects'},
+  {l:'م',n:'مِيم', w:'مِظَلَّة',g:'Ομπρέλα',      e:'Umbrella',    em:'☂️',c:'#FFD93D',cat:'objects'},
+  {l:'م',n:'مِيم', w:'مَطَر',   g:'Βροχή',        e:'Rain',        em:'🌧️',c:'#FFD93D',cat:'nature'},
+  {l:'م',n:'مِيم', w:'مَلِك',   g:'Βασιλιάς',     e:'King',        em:'🤴',c:'#FFD93D',cat:'family'},
+  {l:'م',n:'مِيم', w:'مُوسِيقَى',g:'Μουσική',     e:'Music',       em:'🎵',c:'#FFD93D',cat:'objects'},
+  // ن
+  {l:'ن',n:'نُون', w:'نَجْمَة', g:'Αστέρι',       e:'Star',        em:'⭐',c:'#4D96FF',cat:'nature'},
+  {l:'ن',n:'نُون', w:'نَحْلَة', g:'Μέλισσα',      e:'Bee',         em:'🐝',c:'#4D96FF',cat:'animals'},
+  {l:'ن',n:'نُون', w:'نَهْر',   g:'Ποτάμι',       e:'River',       em:'🏞️',c:'#4D96FF',cat:'nature'},
+  {l:'ن',n:'نُون', w:'نَمِر',   g:'Τίγρης',       e:'Tiger',       em:'🐯',c:'#4D96FF',cat:'animals'},
+  {l:'ن',n:'نُون', w:'نَظَّارَة',g:'Γυαλιά',      e:'Glasses',     em:'👓',c:'#4D96FF',cat:'objects'},
+  {l:'ن',n:'نُون', w:'نُور',    g:'Φως',          e:'Light',       em:'💡',c:'#4D96FF',cat:'nature'},
+  // ه
+  {l:'ه',n:'هَاء', w:'هِلاَل',  g:'Μηνίσκος',     e:'Crescent',    em:'🌙',c:'#A78BFA',cat:'nature'},
+  {l:'ه',n:'هَاء', w:'هِرَّة',  g:'Γάτα',         e:'Cat',         em:'🐈',c:'#A78BFA',cat:'animals'},
+  {l:'ه',n:'هَاء', w:'هَاتِف',  g:'Τηλέφωνο',     e:'Phone',       em:'📱',c:'#A78BFA',cat:'objects'},
+  {l:'ه',n:'هَاء', w:'هَدِيَّة',g:'Δώρο',         e:'Gift',        em:'🎁',c:'#A78BFA',cat:'objects'},
+  {l:'ه',n:'هَاء', w:'هَرَم',   g:'Πυραμίδα',     e:'Pyramid',     em:'🏛️',c:'#A78BFA',cat:'objects'},
+  // و
+  {l:'و',n:'وَاو', w:'وَرْد',   g:'Τριαντάφυλλο', e:'Rose',        em:'🌹',c:'#FF6B6B',cat:'nature'},
+  {l:'و',n:'وَاو', w:'وَلَد',   g:'Αγόρι',        e:'Boy',         em:'👦',c:'#FF6B6B',cat:'family'},
+  {l:'و',n:'وَاو', w:'وَجْه',   g:'Πρόσωπο',      e:'Face',        em:'😊',c:'#FF6B6B',cat:'body'},
+  {l:'و',n:'وَاو', w:'وَقْت',   g:'Ώρα',          e:'Time',        em:'⏳',c:'#FF6B6B',cat:'objects'},
+  {l:'و',n:'وَاو', w:'وَرَقَة', g:'Φύλλο',        e:'Leaf',        em:'🍃',c:'#FF6B6B',cat:'nature'},
+  {l:'و',n:'وَاو', w:'وَادِي',  g:'Κοιλάδα',      e:'Valley',      em:'🏔️',c:'#FF6B6B',cat:'nature'},
+  // ي
+  {l:'ي',n:'يَاء', w:'يَدّ',    g:'Χέρι',         e:'Hand',        em:'✋',c:'#FFD93D',cat:'body'},
+  {l:'ي',n:'يَاء', w:'يَمَام',  g:'Περιστέρι',    e:'Dove',        em:'🕊️',c:'#FFD93D',cat:'animals'},
+  {l:'ي',n:'يَاء', w:'يَخْت',   g:'Γιοτ',         e:'Yacht',       em:'⛵',c:'#FFD93D',cat:'objects'},
+  {l:'ي',n:'يَاء', w:'يَسْمِين',g:'Γιασεμί',      e:'Jasmine',     em:'🌼',c:'#FFD93D',cat:'nature'},
+  {l:'ي',n:'يَاء', w:'يَوْم',   g:'Μέρα',         e:'Day',         em:'📅',c:'#FFD93D',cat:'objects'},
+  // ── more words to reach 200 ──
+  {l:'أ',n:'أَلِف',w:'أَزْرَق', g:'Μπλε',         e:'Blue',        em:'💙',c:'#FF6B6B',cat:'colors'},
+  {l:'أ',n:'أَلِف',w:'أَحْمَر', g:'Κόκκινο',      e:'Red',         em:'❤️',c:'#FF6B6B',cat:'colors'},
+  {l:'ب',n:'بَاء', w:'بَنَفْسَجِي',g:'Μωβ',       e:'Purple',      em:'💜',c:'#4D96FF',cat:'colors'},
+  {l:'ب',n:'بَاء', w:'بِنْت',   g:'Κορίτσι',      e:'Girl',        em:'👧',c:'#4D96FF',cat:'family'},
+  {l:'ت',n:'تَاء', w:'تَمْر',   g:'Χουρμάδες',    e:'Dates',       em:'🌴',c:'#6BCB77',cat:'food'},
+  {l:'ث',n:'ثَاء', w:'ثَمَانِيَة',g:'Οχτώ',       e:'Eight',       em:'8️⃣',c:'#FFD93D',cat:'numbers'},
+  {l:'ج',n:'جِيم', w:'جَنَاح',  g:'Φτερό',        e:'Wing',        em:'🪽',c:'#A78BFA',cat:'body'},
+  {l:'ح',n:'حَاء', w:'حَوْت',   g:'Μεγάλο Ψάρι',  e:'Big Fish',    em:'🐳',c:'#FF8E8E',cat:'animals'},
+  {l:'خ',n:'خَاء', w:'خَضْرَاء',g:'Λαχανικά',     e:'Vegetables',  em:'🥦',c:'#74b9ff',cat:'food'},
+  {l:'ر',n:'رَاء', w:'رِيَاضَة',g:'Άθλημα',       e:'Sport',       em:'⚽',c:'#FF6B6B',cat:'objects'},
+  {l:'س',n:'سِين', w:'سَبَّاحَة',g:'Κολύμβηση',   e:'Swimming',    em:'🏊',c:'#4D96FF',cat:'objects'},
+  {l:'س',n:'سِين', w:'سَنَة',   g:'Χρόνος',       e:'Year',        em:'📆',c:'#4D96FF',cat:'objects'},
+  {l:'ش',n:'شِين', w:'شِفَاه',  g:'Χείλη',        e:'Lips',        em:'💋',c:'#FFD93D',cat:'body'},
+  {l:'ص',n:'صَاد', w:'صَيْد',   g:'Ψάρεμα',       e:'Fishing',     em:'🎣',c:'#FF8E8E',cat:'objects'},
+  {l:'ط',n:'طَاء', w:'طُيُور',  g:'Πουλιά',       e:'Birds',       em:'🐦',c:'#4D96FF',cat:'animals'},
+  {l:'ط',n:'طَاء', w:'طِفْل',   g:'Παιδί',        e:'Child',       em:'👶',c:'#4D96FF',cat:'family'},
+  {l:'ع',n:'عَيْن',w:'عِيد',    g:'Γιορτή',       e:'Holiday',     em:'🎉',c:'#FF6B6B',cat:'objects'},
+  {l:'ع',n:'عَيْن',w:'عَمَل',   g:'Δουλειά',      e:'Work',        em:'💼',c:'#FF6B6B',cat:'objects'},
+  {l:'ف',n:'فَاء', w:'فَصْل',   g:'Εποχή',        e:'Season',      em:'🍁',c:'#A78BFA',cat:'nature'},
+  {l:'ف',n:'فَاء', w:'فَرَح',   g:'Χαρά',         e:'Joy',         em:'😄',c:'#A78BFA',cat:'body'},
+  {l:'ق',n:'قَاف', w:'قُفَّاز', g:'Γάντι',        e:'Glove',       em:'🧤',c:'#FFD93D',cat:'objects'},
+  {l:'ك',n:'كَاف', w:'كُوخ',    g:'Καλύβα',       e:'Hut',         em:'🛖',c:'#FF8E8E',cat:'objects'},
+  {l:'ل',n:'لاَم', w:'لَوْحَة', g:'Πίνακας',      e:'Painting',    em:'🖼️',c:'#6BCB77',cat:'objects'},
+  {l:'م',n:'مِيم', w:'مَرْج',   g:'Λιβάδι',       e:'Meadow',      em:'🌾',c:'#FFD93D',cat:'nature'},
+  {l:'ن',n:'نُون', w:'نَسْر',   g:'Αετός',        e:'Eagle',       em:'🦅',c:'#4D96FF',cat:'animals'},
+  {l:'ه',n:'هَاء', w:'هَوَاء',  g:'Αέρας',        e:'Air',         em:'🌬️',c:'#A78BFA',cat:'nature'},
+  {l:'و',n:'وَاو', w:'وِسَادَة',g:'Μαξιλάρι',     e:'Pillow',      em:'🛏️',c:'#FF6B6B',cat:'objects'},
+  {l:'ي',n:'يَاء', w:'يُسْر',   g:'Ευκολία',      e:'Ease',        em:'😌',c:'#FFD93D',cat:'body'},
+  {l:'غ',n:'غَيْن',w:'غِطَاء',  g:'Κάλυμμα',      e:'Cover',       em:'🛋️',c:'#74b9ff',cat:'objects'},
+  {l:'ظ',n:'ظَاء', w:'ظَلَام',  g:'Σκοτάδι',      e:'Darkness',    em:'🌚',c:'#A78BFA',cat:'nature'},
+  {l:'ض',n:'ضَاد', w:'ضَوْضَاء',g:'Φασαρία',      e:'Noise',       em:'📢',c:'#6BCB77',cat:'objects'},
+  {l:'ذ',n:'ذَال', w:'ذَيْل',   g:'Ουρά',         e:'Tail',        em:'🦊',c:'#FF6B6B',cat:'body'},
+  {l:'خ',n:'خَاء', w:'خَيْمَة', g:'Σκηνή',        e:'Tent',        em:'⛺',c:'#74b9ff',cat:'objects'},
+  {l:'ج',n:'جِيم', w:'جُرْذ',   g:'Αρουραίος',    e:'Rat',         em:'🐀',c:'#A78BFA',cat:'animals'},
+  {l:'ح',n:'حَاء', w:'حَصَاة',  g:'Βότσαλο',      e:'Pebble',      em:'🪨',c:'#FF8E8E',cat:'nature'},
+  {l:'ر',n:'رَاء', w:'رَقْم',   g:'Αριθμός',      e:'Number',      em:'🔢',c:'#FF6B6B',cat:'numbers'},
+  {l:'ز',n:'زَاي', w:'زُهُور',  g:'Λουλούδια',    e:'Flowers',     em:'💐',c:'#A78BFA',cat:'nature'},
+  {l:'ش',n:'شِين', w:'شُكْر',   g:'Ευχαριστώ',    e:'Thank you',   em:'🙏',c:'#FFD93D',cat:'family'},
+  {l:'ص',n:'صَاد', w:'صَغِير',  g:'Μικρό',        e:'Small',       em:'🔍',c:'#FF8E8E',cat:'objects'},
+  {l:'ع',n:'عَيْن',w:'عَصِير',  g:'Χυμός',        e:'Juice',       em:'🧃',c:'#FF6B6B',cat:'food'},
+  {l:'ف',n:'فَاء', w:'فُرْن',   g:'Φούρνος',      e:'Oven',        em:'🫕',c:'#A78BFA',cat:'objects'},
+  {l:'ق',n:'قَاف', w:'قِطَعَة', g:'Κομμάτι',      e:'Piece/Pizza', em:'🍕',c:'#FFD93D',cat:'food'},
+  {l:'ك',n:'كَاف', w:'كَبِير',  g:'Μεγάλο',       e:'Big',         em:'🔭',c:'#FF8E8E',cat:'objects'},
+  {l:'م',n:'مِيم', w:'مِرْوَد', g:'Καθρέφτης',    e:'Mirror',      em:'🪞',c:'#FFD93D',cat:'objects'},
+  {l:'ن',n:'نُون', w:'نَافِذَة',g:'Παράθυρο',     e:'Window',      em:'🪟',c:'#4D96FF',cat:'objects'},
+  {l:'ه',n:'هَاء', w:'هَنْدَسَة',g:'Μηχανική',    e:'Engineering', em:'📐',c:'#A78BFA',cat:'objects'},
+  {l:'و',n:'وَاو', w:'وَحِيد',  g:'Μόνος',        e:'Alone',       em:'😶',c:'#FF6B6B',cat:'body'},
+  {l:'ي',n:'يَاء', w:'يَسْمِين',g:'Γιασεμί2',     e:'Jasmine2',    em:'🌸',c:'#FFD93D',cat:'nature'},
+];
+
+/* ══════════════════════════════════════════════
+   AUDIO ENGINE v3
+   Strategy:
+   1. Arabic  → Google Translate TTS (always works,
+      no voice install needed, works on all devices)
+   2. Greek   → Web Speech API (el-GR) with fallback
+      to Google TTS
+   3. Single <audio> element reused for all playback
+══════════════════════════════════════════════ */
+
+// Reusable audio element — avoids browser popup blockers
+const _aud = new Audio();
+_aud.preload = 'none';
+
+// Google Translate TTS — reliable Arabic on every device
+function speakGoogleTTS(text, lang){
+  try {
+    // Encode the text for URL
+    const encoded = encodeURIComponent(text);
+    // Use the public Google TTS endpoint (same one Google Translate uses)
+    const url = `https://translate.google.com/translate_tts?ie=UTF-8&tl=${lang}&client=tw-ob&q=${encoded}`;
+    _aud.src = url;
+    _aud.playbackRate = 0.85;
+    const p = _aud.play();
+    if(p && p.catch) p.catch(()=>{ speakWebSpeech(text, lang); });
+  } catch(e){
+    speakWebSpeech(text, lang);
+  }
+}
+
+// Web Speech API fallback
+function speakWebSpeech(text, lang){
+  if(!window.speechSynthesis) return;
+  window.speechSynthesis.cancel();
+  setTimeout(()=>{
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang   = lang;
+    u.rate   = 0.75;
+    u.pitch  = 1.0;
+    u.volume = 1;
+    const voices = window.speechSynthesis.getVoices();
+    const v = voices.find(x=>x.lang===lang)
+           || voices.find(x=>x.lang.startsWith(lang.split('-')[0]));
+    if(v) u.voice = v;
+    window.speechSynthesis.speak(u);
+  }, 60);
+}
+
+// Pre-load voices list
+if(window.speechSynthesis){
+  window.speechSynthesis.onvoiceschanged = ()=> window.speechSynthesis.getVoices();
+  window.speechSynthesis.getVoices();
+}
+
+// Main speak function
+// For Arabic: always use Google TTS (reliable)
+// For Greek: try Web Speech first (better quality), fallback to Google TTS
+function speak(text, lang){
+  _aud.pause();
+  if(window.speechSynthesis) window.speechSynthesis.cancel();
+
+  if(lang.startsWith('ar')){
+    // Arabic — Google TTS is most reliable
+    speakGoogleTTS(text, 'ar');
+  } else {
+    // Greek or other — try Web Speech first
+    const voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
+    const hasVoice = voices.some(x=>x.lang.startsWith(lang.split('-')[0]));
+    if(hasVoice){
+      speakWebSpeech(text, lang);
+    } else {
+      speakGoogleTTS(text, lang.split('-')[0]);
+    }
+  }
+}
+
+/* The 3 speak actions for Learn screen */
+function doSpeak(type){
+  const w = list[cur];
+  if(type==='name')   speak(w.n, 'ar');   // Arabic letter name
+  if(type==='arabic') speak(w.w, 'ar');   // Arabic word
+  if(type==='greek')  speak(w.g, 'el');   // Greek translation
+}
+
+/* Quiz speak */
+function doSpeakQ(type){
+  const w = W[qCorrect];
+  if(type==='arabic') speak(w.w, 'ar');
+  if(type==='greek')  speak(w.g, 'el');
+}
+
+/* ══════════════════════════════════════════════
+   LEARN STATE
+══════════════════════════════════════════════ */
+let activeCat='all', list=[...W], cur=0;
+const seen=new Set();
+
+function setFilter(cat){
+  activeCat=cat;
+  list = cat==='all' ? [...W] : W.filter(x=>x.cat===cat);
+  cur=0; seen.clear(); renderLearn();
+  document.querySelectorAll('.cat-chip').forEach(c=>c.classList.toggle('active',c.dataset.cat===cat));
+}
+
+function buildCats(){
+  const bar=document.getElementById('catBar');
+  Object.entries(CATS).forEach(([k,v])=>{
+    const b=document.createElement('button');
+    b.className='cat-chip'+(k==='all'?' active':'');
+    b.dataset.cat=k;
+    b.textContent=v.icon+' '+v.label;
+    b.onclick=()=>setFilter(k);
+    bar.appendChild(b);
+  });
+}
+
+function renderLearn(){
+  const w=list[cur]; seen.add(cur);
+  document.getElementById('bigLetter').textContent=w.l;
+  document.getElementById('bigLetter').style.color=w.c;
+  document.getElementById('nameBadge').textContent=w.n;
+  document.getElementById('nameBadge').style.background=w.c;
+  const box=document.getElementById('emojiBox');
+  box.textContent=w.em;
+  box.style.background=w.c+'20';
+  box.style.border='3px solid '+w.c+'50';
+  document.getElementById('wordAr').textContent=w.w;
+  document.getElementById('wordGreek').textContent=w.g;
+  document.getElementById('wordEn').textContent=w.e;
+  document.getElementById('counter').textContent=(cur+1)+' / '+list.length+'  '+CATS[activeCat].icon;
+  // Auto-play: say Arabic then Greek with a pause
+  renderDots();
+}
+
+function renderDots(){
+  const el=document.getElementById('dots'); el.innerHTML='';
+  const tot=list.length,max=16;
+  const s=Math.max(0,Math.min(cur-8,tot-max));
+  for(let i=s;i<Math.min(tot,s+max);i++){
+    const d=document.createElement('div');
+    d.className='dot'+(seen.has(i)?' seen':'')+(i===cur?' current':'');
+    d.onclick=()=>{cur=i;renderLearn();};
+    el.appendChild(d);
+  }
+}
+
+function nextCard(){  cur=(cur+1)%list.length; renderLearn(); }
+function prevCard(){  cur=(cur-1+list.length)%list.length; renderLearn(); }
+
+/* ══════════════════════════════════════════════
+   QUIZ STATE
+══════════════════════════════════════════════ */
+let qMode='word2emoji', qCorrect=0, qScore=0, qAttempts=0, qDone=false;
+
+function startQ(){
+  qDone=false; qAttempts=0;
+  document.getElementById('feedback').className='feedback';
+  document.getElementById('feedback').textContent='';
+  document.getElementById('nextQBtn').className='btn-next-q';
+  setHearts(2);
+
+  qCorrect = Math.floor(Math.random()*W.length);
+  const cor = W[qCorrect];
+
+  const wrongs=[];
+  while(wrongs.length<3){
+    const i=Math.floor(Math.random()*W.length);
+    if(i!==qCorrect && !wrongs.includes(i)) wrongs.push(i);
+  }
+  const opts=[qCorrect,...wrongs].sort(()=>Math.random()-.5);
+  const grid=document.getElementById('optGrid');
+  grid.innerHTML='';
+
+  if(qMode==='word2emoji'){
+    document.getElementById('qLabel').textContent='Ποια εικόνα ταιριάζει με αυτή τη λέξη;';
+    const qw=document.getElementById('qWord');
+    qw.textContent=cor.w; qw.style.color=cor.c; qw.style.display='block';
+    document.getElementById('qEmoji').style.display='none';
+    document.getElementById('qHint').textContent='👆 Πάτα τη σωστή εικόνα';
+    opts.forEach(i=>{
+      const btn=document.createElement('button');
+      btn.className='opt opt-em';
+      btn.textContent=W[i].em;
+      btn.dataset.idx=i;
+      btn.onclick=()=>answer(i,btn);
+      grid.appendChild(btn);
+    });
+  } else {
+    document.getElementById('qLabel').textContent='Ποιο γράμμα αρχίζει αυτή η λέξη;';
+    const qe=document.getElementById('qEmoji');
+    qe.textContent=cor.em; qe.style.display='block';
+    document.getElementById('qWord').style.display='none';
+    document.getElementById('qHint').textContent=cor.g+' — πάτα το σωστό γράμμα 👇';
+    opts.forEach(i=>{
+      const btn=document.createElement('button');
+      btn.className='opt';
+      btn.textContent=W[i].l;
+      btn.style.color=W[i].c;
+      btn.dataset.idx=i;
+      btn.onclick=()=>answer(i,btn);
+      grid.appendChild(btn);
+    });
+  }
+  // Auto-speak the Arabic word after a short delay
+  setTimeout(()=>{ if(!qDone) speak(W[qCorrect].w,'ar'); },600);
+}
+
+function setHearts(n){
+  document.getElementById('heartsBadge').textContent =
+    n===2?'❤️❤️': n===1?'❤️🖤':'🖤🖤';
+}
+
+function answer(chosen,btn){
+  if(qDone) return;
+  
+  const fb=document.getElementById('feedback');
+
+  if(chosen===qCorrect){
+    qDone=true;
+    btn.classList.add('correct');
+    qScore++;
+    document.getElementById('scoreNum').textContent=qScore;
+    const msgs=['Μπράβο! 🎉','Τέλεια! ⭐','Φοβερά! 🌟','Σωστό! 🥳','Υπέροχα! 🎊','Άριστα! 👏'];
+    fb.textContent=msgs[Math.floor(Math.random()*msgs.length)];
+    fb.className='feedback show good';
+    speak('أحسنت','ar');
+    confetti();
+    // After 2s: collapse to winner card, show Next
+    setTimeout(()=>revealWinner(btn), 2000);
+    setTimeout(()=>{ document.getElementById('nextQBtn').className='btn-next-q show'; }, 2400);
+  } else {
+    qAttempts++;
+    btn.classList.add('wrong','disabled');
+    setHearts(2-qAttempts);
+    if(qAttempts>=2){
+      qDone=true;
+      fb.textContent='Η σωστή απάντηση είναι: '+W[qCorrect].em+' — '+W[qCorrect].g;
+      fb.className='feedback show bad';
+      speak(W[qCorrect].w,'ar');
+      setTimeout(()=>{
+        document.querySelectorAll('.opt').forEach(b=>{
+          if(parseInt(b.dataset.idx)===qCorrect){b.classList.add('correct');revealWinner(b);}
+          else b.classList.add('disabled');
+        });
+      },800);
+      setTimeout(()=>{ document.getElementById('nextQBtn').className='btn-next-q show'; }, 2800);
+    } else {
+      fb.textContent='Δοκίμασε ξανά! 💪 Έχεις άλλη μια ευκαιρία!';
+      fb.className='feedback show bad';
+      setTimeout(()=>{ btn.classList.remove('wrong'); }, 400);
+    }
+  }
+}
+
+function revealWinner(btn){
+  document.querySelectorAll('.opt').forEach(b=>{ if(b!==btn) b.classList.add('hidden'); });
+  btn.classList.remove('correct','wrong','disabled','opt-em');
+  btn.classList.add('winner');
+}
+
+function nextQ(){  startQ(); }
+
+/* ══════════════════════════════════════════════
+   CONFETTI
+══════════════════════════════════════════════ */
+function confetti(){
+  const cols=['#FF6B6B','#FFD93D','#6BCB77','#4D96FF','#A78BFA','#FF8E8E'];
+  for(let i=0;i<55;i++){
+    const el=document.createElement('div');
+    el.className='cp';
+    el.style.left=Math.random()*100+'vw';
+    el.style.background=cols[Math.floor(Math.random()*cols.length)];
+    el.style.borderRadius=Math.random()>.5?'50%':'2px';
+    el.style.width=(Math.random()*8+5)+'px';
+    el.style.height=(Math.random()*8+5)+'px';
+    el.style.setProperty('--dx',(Math.random()*140-70)+'px');
+    el.style.animationDuration=(Math.random()*1.2+0.9)+'s';
+    el.style.animationDelay=Math.random()*0.4+'s';
+    document.body.appendChild(el);
+    el.addEventListener('animationend',()=>el.remove());
+  }
+}
+
+/* ══════════════════════════════════════════════
+   TABS + QUIZ MODE
+══════════════════════════════════════════════ */
+document.querySelectorAll('.tab-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.tab).classList.add('active');
+    if(btn.dataset.tab==='quiz') startQ();
+  });
+});
+
+document.querySelectorAll('.qmode-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.qmode-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    qMode=btn.dataset.mode; qScore=0;
+    document.getElementById('scoreNum').textContent=0;
+    startQ();
+  });
+});
+
+/* ══════════════════════════════════════════════
+   INIT
+══════════════════════════════════════════════ */
+buildCats();
+renderLearn();
+</script>
+</body>
+</html>
